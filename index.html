@@ -240,18 +240,16 @@
                     <p class="review-text">«Обратились, чтобы подтянуть школьную информатику в IT-классе. За пару месяцев дочь вышла на твёрдую пятёрку и теперь сама помогает одноклассникам разбираться с алгоритмами. Большое спасибо!»</p>
                 </div>
             </div>
-        </section>
-
-               <section id="contact" class="contact-box">
+                <section id="contact" class="contact-box">
             <h2>Запись на пробную диагностику</h2>
             <p>На первом занятии определим текущий уровень знаний, разберём пробелы и составим индивидуальный план подготовки.</p>
-            <div id="contact-area" style="margin-top: 16px;">
-                <button type="button" class="btn btn-primary" onclick="revealContacts()">Показать телефон и мессенджеры</button>
+            <div id="contact-area" style="margin-top: 20px;">
+                <button type="button" class="btn btn-primary" onclick="revealContacts()">Показать телефон, почту и мессенджеры</button>
             </div>
         </section>
 
         <footer>
-            © 2026 Репетитор по информатике. Индивидуальные онлайн-занятия.
+            © 2026 Андрей Темнов • Репетитор по информатике. Индивидуальные онлайн-занятия.
         </footer>
     </div>
 
@@ -275,13 +273,20 @@
 
         function revealContacts() {
             var phone = getPhoneParts();
+            var mail = ['1ptt', 'mail.ru'].join('@');
+            var tg = ['https://t.me', 'temnovav'].join('');
+            var wa = ['https://wa.me', phone.raw].join('');
+            var maxLink = ['https://max.ru', 'f9LHodD0cOK56DJV5_dwTGq4brBIf-8MsiiDqLgU_r0'].join('');
+
             var area = document.getElementById('contact-area');
             area.innerHTML =
                 '<a href="tel:+' + phone.raw + '" class="phone-revealed">' + phone.formatted + '</a>' +
-                '<div class="btn-group" style="justify-content: center;">' +
-                '<a href="https://t.me+' + phone.raw + '" class="btn btn-white" style="border: 1px solid #cbd5e1;" target="_blank">Написать в Telegram</a>' +
-                '<a href="https://wa.me' + phone.raw + '" class="btn btn-white" style="border: 1px solid #cbd5e1;" target="_blank">Написать в WhatsApp</a>' +
-                '</div>';
+                '<div class="btn-group" style="justify-content: center; margin-bottom: 14px;">' +
+                '<a href="' + tg + '" class="btn btn-white" style="border: 1px solid #cbd5e1;" target="_blank">Telegram (@temnovav)</a>' +
+                '<a href="' + wa + '" class="btn btn-white" style="border: 1px solid #cbd5e1;" target="_blank">WhatsApp</a>' +
+                '<a href="' + maxLink + '" class="btn btn-white" style="border: 1px solid #cbd5e1;" target="_blank">Мессенджер Макс</a>' +
+                '</div>' +
+                '<p style="color: #475569; font-size: 0.95rem;">Почта: <a href="mailto:' + mail + '" style="color: #2563eb; font-weight: 600;">' + mail + '</a></p>';
         }
     </script>
 </body>
