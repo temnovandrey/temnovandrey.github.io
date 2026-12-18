@@ -233,3 +233,56 @@
                     <p class="review-text">«До занятий вообще не понимал, как решать вторую часть на Python. Преподаватель объясняет очень спокойно и без сложных терминов, пока сам не поймёшь логику. Написал ОГЭ на максимум.»</p>
                 </div>
                 <div class="review-card">
+                    <div class="review-header">
+                        <span class="review-author">Ирина, мама ученицы 10 класса</span>
+                        <span class="review-badge">Профильный класс</span>
+                    </div>
+                    <p class="review-text">«Обратились, чтобы подтянуть школьную информатику в IT-классе. За пару месяцев дочь вышла на твёрдую пятёрку и теперь сама помогает одноклассникам разбираться с алгоритмами. Большое спасибо!»</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-box">
+            <h2>Запись на пробную диагностику</h2>
+            <p>На первом занятии определим текущий уровень знаний, разберём пробелы и составим индивидуальный план подготовки.</p>
+            <div id="contact-area" style="margin-top: 16px;">
+                <button type="button" class="btn btn-primary" onclick="revealContacts()">Показать телефон и мессенджеры</button>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 Репетитор по информатике. Индивидуальные онлайн-занятия.
+        </footer>
+    </div>
+
+    <script>
+        function getPhoneParts() {
+            const p = ['7', '977', '510', '18', '69'];
+            return {
+                raw: p.join(''),
+                formatted: '+' + p[0] + ' (' + p[1] + ') ' + p[2] + '-' + p[3] + '-' + p[4]
+            };
+        }
+
+        function showTopPhone(btn) {
+            const phone = getPhoneParts();
+            const link = document.createElement('a');
+            link.href = 'tel:+' + phone.raw;
+            link.className = 'btn btn-white';
+            link.textContent = phone.formatted;
+            btn.replaceWith(link);
+        }
+
+        function revealContacts() {
+            const phone = getPhoneParts();
+            const area = document.getElementById('contact-area');
+            area.innerHTML =
+                '<a href="tel:+' + phone.raw + '" class="phone-revealed">' + phone.formatted + '</a>' +
+                '<div class="btn-group" style="justify-content: center;">' +
+                '<a href="https://t.me+' + phone.raw + '" class="btn btn-white" style="border: 1px solid #cbd5e1;" target="_blank">Написать в Telegram</a>' +
+                '<a href="https://wa.me' + phone.raw + '" class="btn btn-white" style="border: 1px solid #cbd5e1;" target="_blank">Написать в WhatsApp</a>' +
+                '</div>';
+        }
+    </script>
+</body>
+</html>
