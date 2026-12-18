@@ -47,11 +47,17 @@
             border-radius: 8px;
             text-decoration: none;
             font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
             transition: 0.2s;
+            border: none;
+            font-family: inherit;
         }
         .btn-white { background: white; color: var(--primary); }
         .btn-white:hover { background: #f1f5f9; }
-        .btn-outline { border: 1px solid rgba(255,255,255,0.6); color: white; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-outline { border: 1px solid rgba(255,255,255,0.6); color: white; background: transparent; }
         .btn-outline:hover { background: rgba(255,255,255,0.1); }
 
         .stats {
@@ -133,13 +139,13 @@
             background: #eff6ff;
             border-color: #bfdbfe;
         }
-        .phone {
+        .phone-revealed {
             display: block;
             font-size: 1.6rem;
             font-weight: 700;
             color: var(--primary);
             text-decoration: none;
-            margin: 12px 0;
+            margin: 16px 0;
         }
         footer { text-align: center; color: var(--muted); font-size: 0.875rem; padding: 16px 0; }
     </style>
@@ -151,8 +157,8 @@
             <h1>Репетитор по информатике и программированию на Python</h1>
             <p>Системная подготовка к КЕГЭ и ОГЭ с нуля до высоких баллов. Учу понимать логику алгоритмов, а не заучивать шаблоны.</p>
             <div class="btn-group">
-                <a href="tel:+79775101869" class="btn btn-white">Позвонить: +7 (977) 510-18-69</a>
-                <a href="https://wa.me" class="btn btn-outline" target="_blank">Написать в WhatsApp</a>
+                <button type="button" class="btn btn-white" onclick="showTopPhone(this)">Показать телефон</button>
+                <a href="#contact" class="btn btn-outline">Записаться на диагностику</a>
             </div>
         </header>
 
@@ -226,28 +232,4 @@
                     </div>
                     <p class="review-text">«До занятий вообще не понимал, как решать вторую часть на Python. Преподаватель объясняет очень спокойно и без сложных терминов, пока сам не поймёшь логику. Написал ОГЭ на максимум.»</p>
                 </div>
-                               <div class="review-card">
-                    <div class="review-header">
-                        <span class="review-author">Ирина, мама ученицы 10 класса</span>
-                        <span class="review-badge">Профильный класс</span>
-                    </div>
-                    <p class="review-text">«Обратились, чтобы подтянуть школьную информатику в IT-классе. За пару месяцев дочь вышла на твёрдую пятёрку и теперь сама помогает одноклассникам разбираться с алгоритмами. Большое спасибо!»</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="contact-box">
-            <h2>Запись на пробную диагностику</h2>
-            <p>На первом занятии определим текущий уровень знаний, разберём пробелы и составим индивидуальный план подготовки.</p>
-            <a href="tel:+79775101869" class="phone">+7 (977) 510-18-69</a>
-            <div class="btn-group" style="justify-content: center;">
-                <a href="https://t.me" class="btn btn-white" style="border: 1px solid #cbd5e1;" target="_blank">Написать в Telegram</a>
-            </div>
-        </section>
-
-        <footer>
-            © 2026 Репетитор по информатике. Индивидуальные онлайн-занятия.
-        </footer>
-    </div>
-</body>
-</html>
+                <div class="review-card">
