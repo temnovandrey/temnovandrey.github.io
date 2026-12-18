@@ -242,7 +242,7 @@
             </div>
         </section>
 
-        <section id="contact" class="contact-box">
+               <section id="contact" class="contact-box">
             <h2>Запись на пробную диагностику</h2>
             <p>На первом занятии определим текущий уровень знаний, разберём пробелы и составим индивидуальный план подготовки.</p>
             <div id="contact-area" style="margin-top: 16px;">
@@ -257,7 +257,7 @@
 
     <script>
         function getPhoneParts() {
-            const p = ['7', '977', '510', '18', '69'];
+            var p = ['7', '977', '510', '18', '69'];
             return {
                 raw: p.join(''),
                 formatted: '+' + p[0] + ' (' + p[1] + ') ' + p[2] + '-' + p[3] + '-' + p[4]
@@ -265,17 +265,17 @@
         }
 
         function showTopPhone(btn) {
-            const phone = getPhoneParts();
-            const link = document.createElement('a');
+            var phone = getPhoneParts();
+            var link = document.createElement('a');
             link.href = 'tel:+' + phone.raw;
             link.className = 'btn btn-white';
             link.textContent = phone.formatted;
-            btn.replaceWith(link);
+            btn.parentNode.replaceChild(link, btn);
         }
 
         function revealContacts() {
-            const phone = getPhoneParts();
-            const area = document.getElementById('contact-area');
+            var phone = getPhoneParts();
+            var area = document.getElementById('contact-area');
             area.innerHTML =
                 '<a href="tel:+' + phone.raw + '" class="phone-revealed">' + phone.formatted + '</a>' +
                 '<div class="btn-group" style="justify-content: center;">' +
