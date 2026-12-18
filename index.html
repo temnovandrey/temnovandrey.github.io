@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Репетитор по информатике — ЕГЭ, ОГЭ, Python</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 880px; margin: 0 auto; padding: 24px 16px; }
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 48px 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.25);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            margin-bottom: 16px;
+        }
+        h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 12px; }
+        header p { font-size: 1.1rem; opacity: 0.95; max-width: 650px; margin-bottom: 24px; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 12px; }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-white { background: white; color: var(--primary); }
+        .btn-white:hover { background: #f1f5f9; }
+        .btn-outline { border: 1px solid rgba(255,255,255,0.6); color: white; }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .stat-num { font-size: 1.75rem; font-weight: 700; color: var(--primary); }
+        .stat-label { font-size: 0.9rem; color: var(--muted); }
+
+        section {
+            background: var(--card);
+            padding: 28px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+        h2 { font-size: 1.4rem; margin-bottom: 16px; color: #0f172a; }
+        ul.features { list-style: none; display: grid; gap: 12px; }
+        ul.features li {
+            padding-left: 28px;
+            position: relative;
+        }
+        ul.features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .service-box {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .service-box h3 { font-size: 1.15rem; margin-bottom: 8px; }
+        .service-box p { font-size: 0.95rem; color: var(--muted); margin-bottom: 16px; }
+        .price { font-size: 1.25rem; font-weight: 700; color: var(--text); }
+
+        .contact-box {
+            text-align: center;
+            background: #eff6ff;
+            border-color: #bfdbfe;
+        }
+        .phone {
+            display: block;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            margin: 12px 0;
+        }
+        footer { text-align: center; color: var(--muted); font-size: 0.875rem; padding: 16px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">Онлайн-занятия • 7–11 классы</div>
+            <h1>Репетитор по информатике и программированию на Python</h1>
+            <p>Системная подготовка к КЕГЭ и ОГЭ с нуля до высоких баллов. Учу понимать логику алгоритмов, а не заучивать шаблоны.</p>
+            <div class="btn-group">
+                <a href="tel:+79775101869" class="btn btn-white">Позвонить: +7 (977) 510-18-69</a>
+                <a href="https://wa.me" class="btn btn-outline" target="_blank">Написать в WhatsApp</a>
+            </div>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-num">&gt; 30 лет</div>
+                <div class="stat-label">Опыт преподавания (с 1993 года)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">74 балла</div>
+                <div class="stat-label">Средний результат учеников на ЕГЭ</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">МЦКО</div>
+                <div class="stat-label">Высокий уровень диагностики</div>
+            </div>
+        </div>
+
+        <section>
+            <h2>Преимущества занятий</h2>
+            <ul class="features">
+                <li><strong>Собственная система проверки («Школьный Contester»):</strong> практика в среде, приближенной к реальному компьютерному ЕГЭ, с автоматической проверкой кода на тестах.</li>
+                <li><strong>Глубокая экспертиза:</strong> многолетний опыт работы в профильных IT-классах и знание актуальных требований ФИПИ.</li>
+                <li><strong>Понятная методика:</strong> разбираем Python, работу с таблицами, графы и комбинаторику простым языком без зубрёжки.</li>
+                <li><strong>Прозрачность и отчётность:</strong> после каждого урока ученик получает домашнее задание, а родители — обратную связь о прогрессе.</li>
+                <li><strong>Официальная работа:</strong> статус самозанятого, предоставляю чеки после каждого занятия.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Направления и стоимость</h2>
+            <div class="services">
+                <div class="service-box">
+                    <div>
+                        <h3>Подготовка к ЕГЭ (КЕГЭ)</h3>
+                        <p>Разбор всех заданий актуальной демоверсии ФИПИ, сложные задачи второй части на программирование и оптимизацию.</p>
+                    </div>
+                    <div class="price">2 000 ₽ / 60 мин</div>
+                </div>
+                <div class="service-box">
+                    <div>
+                        <h3>Подготовка к ОГЭ</h3>
+                        <p>Уверенное освоение базовой теории, работа с файлами, таблицами и написание первых программ на Python.</p>
+                    </div>
+                    <div class="price">2 000 ₽ / 60 мин</div>
+                </div>
+                <div class="service-box">
+                    <div>
+                        <h3>Python и школьная программа</h3>
+                        <p>Помощь по текущей программе 7–11 классов, развитие алгоритмического мышления и база программирования с нуля.</p>
+                    </div>
+                    <div class="price">2 000 ₽ / 60 мин</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-box">
+            <h2>Запись на пробную диагностику</h2>
+            <p>На первом занятии определим текущий уровень знаний, разберём пробелы и составим индивидуальный план подготовки.</p>
+            <a href="tel:+79775101869" class="phone">+7 (977) 510-18-69</a>
+            <div class="btn-group" style="justify-content: center;">
+                <a href="https://t.me" class="btn btn-white" style="border: 1px solid #cbd5e1;" target="_blank">Написать в Telegram</a>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 Репетитор по информатике. Индивидуальные онлайн-занятия.
+        </footer>
+    </div>
+</body>
+</html>
