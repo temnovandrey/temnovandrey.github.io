@@ -27,10 +27,33 @@
         header {
             background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
             color: white;
-            padding: 48px 24px;
+            padding: 40px 28px;
             border-radius: 16px;
             margin-bottom: 24px;
             box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.25);
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+        }
+        .header-text { flex: 1; }
+        .avatar {
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            flex-shrink: 0;
+        }
+        @media (max-width: 680px) {
+            .header-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .btn-group { justify-content: center; }
         }
         .badge {
             display: inline-block;
@@ -38,10 +61,10 @@
             padding: 4px 12px;
             border-radius: 20px;
             font-size: 0.875rem;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
-        h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 12px; }
-        header p { font-size: 1.1rem; opacity: 0.95; max-width: 650px; margin-bottom: 24px; }
+        h1 { font-size: 1.95rem; line-height: 1.2; margin-bottom: 12px; }
+        header p { font-size: 1.05rem; opacity: 0.95; max-width: 600px; margin-bottom: 24px; }
         .btn-group { display: flex; flex-wrap: wrap; gap: 12px; }
         .btn {
             display: inline-block;
@@ -97,6 +120,25 @@
             left: 0;
             color: var(--primary);
             font-weight: bold;
+        }
+
+        .platform-showcase {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        .platform-showcase p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+        .platform-img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+            display: block;
         }
 
         .services, .reviews {
@@ -155,12 +197,17 @@
 <body>
     <div class="container">
         <header>
-            <div class="badge">Онлайн-занятия • 7–11 классы</div>
-            <h1>Репетитор по информатике и программированию на Python</h1>
-            <p>Системная подготовка к КЕГЭ и ОГЭ с нуля до высоких баллов. Учу понимать логику алгоритмов, а не заучивать шаблоны.</p>
-            <div class="btn-group">
-                <button type="button" class="btn btn-white" onclick="showTopPhone(this)">Показать телефон</button>
-                <a href="#contact" class="btn btn-outline">Записаться на диагностику</a>
+            <div class="header-content">
+                <div class="header-text">
+                    <div class="badge">Андрей Темнов • Онлайн-занятия • 7–11 классы</div>
+                    <h1>Репетитор по информатике и программированию на Python</h1>
+                    <p>Системная подготовка к КЕГЭ и ОГЭ с нуля до высоких баллов. Учу понимать логику алгоритмов, а не заучивать шаблоны.</p>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-white" onclick="showTopPhone(this)">Показать телефон</button>
+                        <a href="#contact" class="btn btn-outline">Записаться на диагностику</a>
+                    </div>
+                </div>
+                <img src="photo.jpg" alt="Андрей Темнов — репетитор по информатике" class="avatar">
             </div>
         </header>
 
@@ -188,6 +235,11 @@
                 <li><strong>Прозрачность и отчётность:</strong> после каждого урока ученик получает домашнее задание, а родители — обратную связь о прогрессе.</li>
                 <li><strong>Официальная работа:</strong> статус самозанятого, предоставляю чеки после каждого занятия.</li>
             </ul>
+
+            <div class="platform-showcase">
+                <p><strong>Интерфейс авторской платформы «Школьный Contester»:</strong> ученик решает задачи на Python и сразу видит результат прохождения тестов.</p>
+                <img src="contester.png" alt="Интерфейс программы Школьный Contester" class="platform-img">
+            </div>
         </section>
 
         <section>
@@ -198,21 +250,21 @@
                         <h3>Подготовка к ЕГЭ (КЕГЭ)</h3>
                         <p>Разбор всех заданий актуальной демоверсии ФИПИ, сложные задачи второй части на программирование и оптимизацию.</p>
                     </div>
-                    <div class="price">2 000 ₽ / 60 мин</div>
+                    <div class="price">1 500 ₽ / 60 мин</div>
                 </div>
                 <div class="service-box">
                     <div>
                         <h3>Подготовка к ОГЭ</h3>
                         <p>Уверенное освоение базовой теории, работа с файлами, таблицами и написание первых программ на Python.</p>
                     </div>
-                    <div class="price">2 000 ₽ / 60 мин</div>
+                    <div class="price">1 500 ₽ / 60 мин</div>
                 </div>
                 <div class="service-box">
                     <div>
                         <h3>Python и школьная программа</h3>
                         <p>Помощь по текущей программе 7–11 классов, развитие алгоритмического мышления и база программирования с нуля.</p>
                     </div>
-                    <div class="price">2 000 ₽ / 60 мин</div>
+                    <div class="price">1 500 ₽ / 60 мин</div>
                 </div>
             </div>
         </section>
@@ -242,7 +294,9 @@
                     <p class="review-text">«Обратились, чтобы подтянуть школьную информатику в IT-классе. За пару месяцев дочь вышла на твёрдую пятёрку и теперь сама помогает одноклассникам разбираться с алгоритмами. Большое спасибо!»</p>
                 </div>
             </div>
-                <section id="contact" class="contact-box">
+        </section>
+
+        <section id="contact" class="contact-box">
             <h2>Запись на пробную диагностику</h2>
             <p>На первом занятии определим текущий уровень знаний, разберём пробелы и составим индивидуальный план подготовки.</p>
             <div id="contact-area" style="margin-top: 20px;">
@@ -274,18 +328,13 @@
         }
 
         function revealContacts() {
-            
+            var s = String.fromCharCode(47);
             var phone = getPhoneParts();
             var mail = ['1ptt', 'mail.ru'].join('@');
-            var s = String.fromCharCode(47);
             var tg = 'https:' + s + s + 't.me' + s + 'temnovav';
             var wa = 'https:' + s + s + 'wa.me' + s + phone.raw;
             var maxLink = 'https:' + s + s + 'max.ru' + s + 'u' + s + 'f9LHodD0cOK56DJV5_dwTGq4brBIf-8MsiiDqLgU_r0';
 
-
-
-
-    
             var area = document.getElementById('contact-area');
             area.innerHTML =
                 '<a href="tel:+' + phone.raw + '" class="phone-revealed">' + phone.formatted + '</a>' +
